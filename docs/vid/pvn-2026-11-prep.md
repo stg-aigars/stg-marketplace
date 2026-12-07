@@ -40,11 +40,13 @@ of six individually rounded invoices (rounding gap, `accounting_conventions.md`
 - **Swedbank V0000927472** (01–15.11): 4 × processing €0.10 + 1 × payment
   initiation €0.10, net €0.50 + VAT €0.10. Debited directly on 15.11 (4 lines,
   €0.60).
-- **Unisend November**: expect up to 7 parcels shipped in November by
-  `shipped_at`: 833J (LV-LV), NGLE (LV-LT), 4FML (LV-LT), M3RH (LV-EE),
-  H4MV (LV-EE), and the two LT-seller parcels ML8U (LT-EE) and TVQF (LT-LT).
-  Check whether the LT-origin parcels are on the Unisend Latvia invoice.
-  C33S (shipped 02.12) and J9CX (04.12) belong to December.
+- **Unisend November**: expect 7 parcels by `shipped_at` (first carrier
+  scan). Every label is registered from the platform's LV address, so lanes
+  read LV → destination whatever the seller's country (see
+  `docs/vendor-invoices/unisend-2602315-july-2026.md`): 833J LV-LV;
+  NGLE, 4FML, TVQF LV-LT; M3RH, H4MV, ML8U LV-EE. If all are size M, expect
+  1 × 1.50 + 6 × 1.72 = net 11.82 + VAT 2.48 = 14.30. C33S (shipped 02.12)
+  and J9CX (04.12) belong to December.
 - **Not here**: Unisend 2603771 (31.10, €10.14) was claimed in **October** and
   paid on 06.11.
 
