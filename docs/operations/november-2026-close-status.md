@@ -2,8 +2,9 @@
 
 **GL closed for 2026-11.** Both bank accounts reconcile exactly to the
 Swedbank statements, and P.1 `close_2026_11` is posted. The PVN return is
-ready to file (`docs/vid/pvn-2026-11-prep.md`). The period is still **open**
-(not soft-locked).
+filed (`docs/vid/pvn-2026-11-prep.md`). **2026-11 is hard-locked**: it was
+soft-locked and then hard-locked on 09.12.2026, and nothing was posted after
+the lock.
 
 ## What was posted (`created_by = 'nov_2026_close_claude'`, `posting_context.nov_2026_close`)
 
@@ -44,15 +45,18 @@ each with a `bank_closure.recorded` audit row.
 | 5712 | 0.01 Cr | Q3 OSS EE rounding residual (known) |
 | 2380 | 0.07 Dr | July VID-refund residual (carried) |
 
-## Open
+## Done (09.12.2026)
 
-1. **File the November PVN by 20.12 and pay €1.31 by 23.12.** Then post
-   C.11 in December.
-2. **Pay Unisend 2604326 (€14.30) by 20.12.** Then post I.7 + the transfer fee
-   in December.
-3. **Soft-lock 2026-11** once the return is filed.
-4. **December:** card fee 03.12, PIS commission "11.2026" €0.42 (07.12), C33S
-   settlement 02.12, WD-2026-00016/17 transfer fees (€0.57 / €0.21), the
-   Hetzner Oct+Nov invoice, and a Swedbank e-invoice for 16–30.11 if one is
-   issued.
-5. **OSS Q4** (file in January): LT 6.53 / 1.37 so far; EE pending 8F7K.
+- November PVN filed (€1.31) and paid.
+- Unisend 2604326 (€14.30) paid.
+- 2026-11 soft-locked, then hard-locked.
+
+## Carried to December
+
+1. Post the payments that went out in December: C.11 for VID €1.31 (add the
+   EDS payment reference from the statement), and I.7 for Unisend 2604326
+   €14.30, each with its Swedbank transfer fee.
+2. Card fee 03.12, PIS commission "11.2026" €0.42 (07.12), C33S settlement
+   02.12, WD-2026-00016/17 transfer fees (€0.57 / €0.21), the Hetzner Oct+Nov
+   invoice, and a Swedbank e-invoice for 16–30.11 if one is issued.
+3. **OSS Q4** (file in January): LT 6.53 / 1.37 so far; EE pending 8F7K.

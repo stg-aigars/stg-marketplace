@@ -5,7 +5,7 @@ source documents: Swedbank account statements for 2610 / 2620 (01.11–07.12),
 Swedbank e-invoice V0000927472, Anthropic 9BF0758D-13227146 and Unisend
 2604326 (received 09.12).
 
-**Status: READY, NOT FILED.** File by 20.12.2026. **Payable position:
+**Status: FILED and PAID (09.12.2026).** Was due 20.12.2026. **Payable position:
 €1.31**, pay by 23.12.2026. Unisend 2604326 (€14.30) is also due 20.12.
 
 ## Main form
