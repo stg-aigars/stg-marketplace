@@ -67,7 +67,9 @@ export async function POST(request: Request) {
         next_drop_at: nextDropAt ? nextDropAt.toISOString() : null,
       })
       .eq('id', listing.id)
-      .eq('status', 'active');
+      .eq('status', 'active')
+      // A seller's price edit may have ended the schedule since the fetch above
+      .eq('listing_type', 'declining');
 
     if (updateError) {
       console.error(`[Cron] Failed to apply price drop for listing ${listing.id}:`, updateError);

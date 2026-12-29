@@ -11,7 +11,7 @@ Build it on the fixed-price rails. Do **not** reuse or branch the `'auction'` ma
 Decisions already settled (do not relitigate):
 1. Internal `listing_type` value: `'declining'`. User-facing copy: "declining price."
 2. Drops are **relative to publish time** (per-listing `schedule_start_at`), not a fixed weekly wall-clock.
-3. Edit rule: schedule editable **until the first drop occurs** (`price_cents == starting_price_cents`), then locked. Cancel allowed anytime the listing is not reserved.
+3. Edit rule: schedule editable **until the first drop occurs** (`price_cents == starting_price_cents`), then locked. Cancel allowed anytime the listing is not reserved. **Superseded 2026-12-29:** a manual price edit ends the schedule and converts the listing to fixed-price (`updateListing`); other edits leave the schedule alone.
 
 ---
 
