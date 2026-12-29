@@ -330,6 +330,16 @@ export async function updateListing(
   const oldPhotos: string[] = (listing.photos as string[]) ?? [];
   const removedPhotos = oldPhotos.filter((p) => !data.photos.includes(p));
 
+  // Declining listings: a price the seller typed ends the schedule and turns
+  // the listing into a plain fixed-price one. Leaving the schedule in place
+  // would contradict the page's "Won't drop below" line and let the
+  // apply-price-drops cron overwrite the edit. "Typed" is judged against the
+  // price the form loaded with, not the live price: the cron may have dropped
+  // it while the form was open, and that must not count as an edit (nor may
+  // the stale form value be written back).
+  const isDeclining = listing.listing_type === 'declining';
+  const endsDecliningSchedule = isDeclining && data.price_cents !== data.original_price_cents;
+
   // Update listing first — only clean up storage after DB succeeds
   // Uses service client because user-facing UPDATE policy was removed
   const service = createServiceClient();
@@ -345,7 +355,18 @@ export async function updateListing(
       edition_year: data.edition_year,
       version_thumbnail: data.version_thumbnail,
       condition: data.condition,
-      price_cents: data.price_cents,
+      ...(isDeclining && !endsDecliningSchedule ? {} : { price_cents: data.price_cents }),
+      ...(endsDecliningSchedule
+        ? {
+            listing_type: 'fixed_price',
+            starting_price_cents: null,
+            floor_price_cents: null,
+            decrement_cents: null,
+            drop_interval_days: null,
+            schedule_start_at: null,
+            next_drop_at: null,
+          }
+        : {}),
       description: data.description,
       photos: data.photos,
       ...(data.component_upgrades !== undefined
@@ -366,6 +387,21 @@ export async function updateListing(
 
   if (updateError) {
     return { error: 'Something went wrong. Please try again' };
+  }
+
+  if (endsDecliningSchedule) {
+    void logAuditEvent(service, {
+      actorId: user.id,
+      actorType: 'user',
+      action: 'listing.converted_to_fixed_price',
+      resourceType: 'listing',
+      resourceId: data.id,
+      metadata: {
+        previous_price_cents: listing.price_cents,
+        price_cents: data.price_cents,
+      },
+      retentionClass: 'operational',
+    });
   }
 
   // Clean up removed photos from storage (after DB update succeeded)
@@ -487,8 +523,8 @@ export async function updateListing(
  * listing's current price_cents becomes the schedule's starting price — the
  * listing is already on the market at that price, so the drop counts down
  * from today rather than re-asking the seller for an "opening" price.
- * One-way: there is no convert-back-to-fixed-price action, consistent with
- * the declining-schedule's existing "locked after first drop" rule.
+ * The way back is a manual price edit: `updateListing` ends the schedule and
+ * returns the listing to fixed-price.
  */
 export async function convertListingToDeclining(
   listingId: string,

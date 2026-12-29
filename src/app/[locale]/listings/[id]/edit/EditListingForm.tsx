@@ -17,7 +17,7 @@ import { updateListing } from '@/lib/listings/actions';
 import { useAuth } from '@/contexts/AuthContext';
 import { apiFetch } from '@/lib/api-fetch';
 import { MIN_PRICE_CENTS, conditionRequiresPhotos, conditionRequiresDescription, type ComponentUpgrade } from '@/lib/listings/types';
-import type { ListingCondition, VersionData, ListingExpansion } from '@/lib/listings/types';
+import type { ListingCondition, ListingType, VersionData, ListingExpansion } from '@/lib/listings/types';
 import { PAGE_HEADING_CLASS, CARD_SUBSECTION_HEADING_CLASS } from '@/lib/heading-classes';
 import { cn } from '@/lib/cn';
 
@@ -29,6 +29,7 @@ interface EditListingFormProps {
     game_year: number | null;
     condition: ListingCondition;
     price_cents: number;
+    listing_type: ListingType;
     description: string | null;
     photos: string[];
     version_source: VersionData['version_source'];
@@ -259,6 +260,7 @@ export function EditListingForm({ listing, alternateNames, locale, existingExpan
       ...version,
       condition,
       price_cents: priceCents,
+      original_price_cents: initial.price_cents,
       description: description || null,
       photos,
       expansions,
@@ -440,6 +442,13 @@ export function EditListingForm({ listing, alternateNames, locale, existingExpan
             onDescriptionChange={setDescription}
             compact
           />
+          {listing.listing_type === 'declining' && (
+            <Alert variant="info" className="mt-4">
+              {priceCents !== initial.price_cents
+                ? 'Saving this price ends the scheduled price drops. Your listing will stay at the new price.'
+                : 'This listing drops in price on a schedule. Changing the price here ends the schedule.'}
+            </Alert>
+          )}
         </CardBody>
       </Card>
 

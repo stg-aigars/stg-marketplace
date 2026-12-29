@@ -81,6 +81,8 @@ export interface UpdateListingData {
   version_thumbnail: string | null;
   condition: ListingCondition;
   price_cents: number;
+  /** Price the edit form loaded with — tells a seller's price edit apart from a scheduled drop. */
+  original_price_cents: number;
   description: string | null;
   photos: string[];
   expansions?: ListingExpansion[];
